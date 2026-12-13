@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: 'ADD-ONS AUTOMOTIVE — Beyond Ordinary. Built For More.',
     description:
       'Precision mechanical works, expert restoration and premium automotive protection in Kukatpally, Hyderabad.',
-    images: [{ url: '/images/hero.png', width: 1344, height: 756 }],
+    images: [{ url: '/images/og.jpg', width: 1200, height: 630 }],
     type: 'website',
     locale: 'en_IN',
   },
@@ -52,6 +52,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: '#F5F1EB',
   colorScheme: 'light',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 }
 
 const jsonLd = {
@@ -60,7 +63,7 @@ const jsonLd = {
   name: business.name,
   url: business.website,
   telephone: '+919858049999',
-  image: `${business.website}/images/hero.png`,
+  image: `${business.website}/images/og.jpg`,
   hasMap: business.mapsUrl,
   address: {
     '@type': 'PostalAddress',

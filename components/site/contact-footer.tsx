@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { ArrowUp, MapPin, MessageCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
 import { business, navLinks, services, whatsappLink } from '@/lib/site'
@@ -13,7 +14,7 @@ export function Contact() {
             <SectionLabel>Visit · Call · Message</SectionLabel>
             <MaskHeading
               id="contact-title"
-              className="display-lg mt-6"
+              className="display-md mt-6"
               lines={[{ text: 'Find' }, { text: 'the workshop.', className: 'text-coffee' }]}
             />
           </div>
@@ -78,12 +79,16 @@ export function Contact() {
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="final-title" className="bg-coffee py-24 text-ivory md:py-32">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 md:px-10 lg:flex-row lg:items-end lg:justify-between">
+    <section data-dark aria-labelledby="final-title" className="relative isolate flex min-h-[76svh] items-end overflow-hidden bg-espresso py-24 text-ivory md:py-32">
+      <div data-clip className="absolute inset-0 -z-10 overflow-hidden">
+        <Image data-parallax src="/images/hero.webp" alt="" fill sizes="100vw" className="object-cover object-[72%_center]" />
+        <div className="absolute inset-0 bg-linear-to-t from-espresso via-black/50 to-black/15" />
+      </div>
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10 px-5 md:px-10">
         <MaskHeading
           id="final-title"
           className="display-xl"
-          lines={[{ text: 'Beyond' }, { text: 'Ordinary.', className: 'outline-text' }]}
+          lines={[{ text: 'Beyond' }, { text: 'Ordinary.', className: 'text-[#dfbf90]' }]}
         />
         <div data-reveal className="flex flex-col gap-3 sm:flex-row">
           <Cta href="#booking" variant="bronze">

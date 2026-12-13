@@ -89,7 +89,7 @@ export function About() {
           <figure data-clip className="relative col-span-6 aspect-[4/3] overflow-hidden">
             <Image
               data-zoom
-              src="/images/workshop.png"
+              src="/images/workshop.webp"
               alt="Sedan on a lift in a clean, well-lit workshop"
               fill
               sizes="(min-width: 1024px) 55vw, 100vw"
@@ -98,16 +98,16 @@ export function About() {
           </figure>
           <figure data-clip className="relative col-span-3 aspect-[3/4] overflow-hidden">
             <Image
-              src="/images/diagnostics.png"
+              src="/images/diagnostics.webp"
               alt="Technician connecting a diagnostic tablet to a car"
               fill
               sizes="(min-width: 1024px) 28vw, 50vw"
               className="object-cover"
             />
           </figure>
-          <div data-reveal className="col-span-3 flex flex-col justify-end gap-3 border-l border-ink/20 pb-2 pl-5">
+          <div data-reveal className="col-span-3 flex min-w-0 flex-col justify-end gap-3 border-l border-ink/20 pb-2 pl-3 [container-type:inline-size] sm:pl-5">
             <p className="label text-coffee">Under one roof</p>
-            <p className="display text-4xl md:text-5xl">Mechanical. Body. Protection. Detail.</p>
+            <p className="display text-[min(20cqw,3rem)]">Mechanical. Body. Protection. Detail.</p>
           </div>
         </div>
       </div>

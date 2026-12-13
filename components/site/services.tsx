@@ -9,20 +9,6 @@ import { cn } from '@/lib/utils'
 import { Cta } from './cta'
 import { MaskHeading, SectionLabel } from './primitives'
 
-const spans = [
-  'md:col-span-7 md:row-span-2',
-  'md:col-span-5',
-  'md:col-span-5',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-6',
-  'md:col-span-6',
-  'md:col-span-4',
-  'md:col-span-4',
-  'md:col-span-4',
-]
-
 export function Services() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<Service | null>(null)
@@ -35,56 +21,55 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="bg-ivory py-24 md:py-36">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
-            <SectionLabel>Services · 11 disciplines</SectionLabel>
+            <SectionLabel>Services · {services.length} disciplines</SectionLabel>
             <MaskHeading
               id="services-title"
               className="display-lg mt-6"
               lines={[{ text: 'Everything' }, { text: 'your car needs.', className: 'text-coffee' }]}
             />
           </div>
-          <p data-reveal className="max-w-sm text-base leading-relaxed text-pretty">
+          <p data-reveal className="max-w-xs text-base leading-relaxed text-pretty">
             Mechanical, body, protection and detailing services — select any service for full details.
           </p>
         </div>
 
-        <ul className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-12">
+        <ul className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-12">
           {services.map((s, i) => (
-            <li key={s.slug} data-reveal data-delay={(i % 3) * 0.06} className={cn(spans[i])}>
+            <li
+              key={s.slug}
+              data-service
+              data-delay={(i % 2) * 0.08}
+              className={cn(
+                'min-w-0',
+                i === 0 && 'md:col-span-2',
+                i < 2 ? (i ? 'xl:col-span-5' : 'xl:col-span-7') : 'xl:col-span-4',
+              )}
+            >
               <button
                 type="button"
                 onClick={() => open(s)}
                 aria-haspopup="dialog"
                 className={cn(
-                  'group relative flex w-full flex-col justify-end overflow-hidden bg-espresso text-left text-ivory',
-                  i === 0 ? 'aspect-[4/5] md:aspect-auto md:h-full md:min-h-[640px]' : 'aspect-[4/3]',
+                  'group relative isolate flex h-full min-h-80 w-full flex-col justify-between overflow-hidden bg-espresso p-6 text-left text-ivory md:p-8',
+                  i < 2 ? 'xl:min-h-[min(60svh,38rem)]' : 'xl:min-h-[min(32vw,29rem)]',
                 )}
               >
-                <Image
-                  src={s.image}
-                  alt=""
-                  fill
-                  sizes={i === 0 ? '(min-width: 768px) 58vw, 100vw' : '(min-width: 768px) 33vw, 100vw'}
-                  className="object-cover opacity-80 transition-[transform,opacity] duration-700 ease-out group-hover:scale-105 group-hover:opacity-60"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[linear-gradient(0deg,rgb(53_40_32/0.95)_8%,rgb(53_40_32/0.1)_65%)]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="display absolute top-4 left-5 text-6xl text-ivory/25 md:text-7xl"
-                >
-                  {s.number}
+                <span data-service-image className="absolute inset-0 -z-10">
+                  <Image src={s.image} alt="" fill sizes="(min-width: 1280px) 40vw, 100vw"
+                    className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105" />
                 </span>
-                <span className="relative flex items-end justify-between gap-4 p-5 md:p-6">
-                  <span className="flex flex-col gap-2">
-                    <span className={cn('display', i === 0 ? 'text-5xl md:text-6xl' : 'text-3xl')}>{s.title}</span>
-                    <span className="text-sm leading-relaxed text-ivory/80">{s.short}</span>
-                  </span>
-                  <span className="flex size-11 shrink-0 items-center justify-center border border-ivory/40 transition-colors group-hover:bg-bronze group-hover:text-ink">
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#120e0bf5_0%,#120e0baf_35%,transparent_77%,#120e0b80)]" />
+                <span aria-hidden="true" className="label flex items-center gap-3">
+                  {s.number}<span className="h-px w-8 bg-[#dfbf90]" />
+                </span>
+                <span className="flex w-full flex-col gap-3 pt-16">
+                  <span className={cn('display leading-[.96]', i < 2 ? 'text-4xl xl:text-6xl' : 'text-4xl')}>{s.title}</span>
+                  <span className="text-sm leading-relaxed text-ivory/95">{s.short}</span>
+                  <span className="mt-3 flex items-center justify-between border-t border-ivory/35 pt-3 font-mono text-[.7rem] tracking-[.15em] uppercase">
+                    View service
+                    <ArrowUpRight className="size-5 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                   </span>
                 </span>
               </button>
@@ -119,7 +104,7 @@ export function Services() {
                   <X className="size-5" aria-hidden="true" />
                 </button>
               </div>
-              <h3 id="service-dialog-title" className="display text-5xl">
+              <h3 id="service-dialog-title" className="display text-4xl sm:text-5xl">
                 {selected.title}
               </h3>
               <p className="leading-relaxed">{selected.description}</p>
@@ -130,7 +115,7 @@ export function Services() {
                   </li>
                 ))}
               </ul>
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-col gap-3">
                 <Cta href={serviceEnquiry(selected.title)} external>
                   WhatsApp Enquiry
                 </Cta>

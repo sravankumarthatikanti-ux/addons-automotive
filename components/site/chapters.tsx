@@ -76,7 +76,7 @@ export function Restoration() {
       lines={[{ text: 'Restore the' }, { text: 'Original Look.', className: 'text-coffee' }]}
       body="Professional dent removal, scratch repair, painting, and accident restoration to bring your vehicle back to its best."
       points={['Dent removal', 'Scratch repair', 'Colour matching', 'Accident restoration']}
-      image="/images/paint.png"
+      image="/images/paint.webp"
       alt="Painter refinishing a car door panel in a paint booth"
       enquiry="Denting, Painting and Accident Repair"
       bg="bg-ivory"
@@ -93,7 +93,7 @@ export function Ppf() {
       lines={[{ text: 'Invisible' }, { text: 'Protection.', className: 'text-espresso outline-text' }]}
       body="Protect your paint from scratches, stone chips, and everyday road damage with premium paint protection film."
       points={['Full-body PPF', 'Partial-body PPF', 'Scratch protection', 'Surface protection']}
-      image="/images/ppf.png"
+      image="/images/ppf.webp"
       alt="Protection film being squeegeed onto a glossy black hood"
       enquiry="Paint Protection Film (PPF)"
       bg="bg-warmgrey"
@@ -110,7 +110,7 @@ export function Ceramic() {
       lines={[{ text: 'Depth.' }, { text: 'Gloss.', className: 'text-coffee' }, { text: 'Protection.' }]}
       body="Enhance your car's finish with ceramic and Teflon coating solutions designed for lasting shine and easier maintenance."
       points={['Ceramic coating', 'Teflon coating', 'Gloss enhancement']}
-      image="/images/ceramic.png"
+      image="/images/ceramic.webp"
       alt="Water beading on ceramic-coated metallic paint"
       enquiry="Ceramic and Teflon Coating"
       bg="bg-stone"
@@ -127,7 +127,7 @@ export function Detailing() {
       lines={[{ text: 'Every Detail.' }, { text: 'Perfected.', className: 'text-coffee' }]}
       body="Interior and exterior detailing that brings back the feeling of a showroom finish."
       points={['Interior detailing', 'Exterior detailing', 'Deep cleaning', 'Paint polishing']}
-      image="/images/detailing.png"
+      image="/images/detailing.webp"
       alt="Detailer brushing a leather car seat"
       enquiry="Premium Car Detailing"
       bg="bg-ivory"

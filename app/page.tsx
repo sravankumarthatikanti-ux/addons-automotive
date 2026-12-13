@@ -15,7 +15,7 @@ import { About, Statement, TrustStrip } from '@/components/site/statement-about'
 
 export default function Home() {
   return (
-    <>
+    <ScrollFx>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[110] focus:bg-coffee focus:px-4 focus:py-3 focus:text-ivory"
@@ -23,7 +23,6 @@ export default function Home() {
         Skip to content
       </a>
       <Loader />
-      <ScrollFx />
       <Navbar />
       <main id="main">
         <Hero />
@@ -45,7 +44,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-      <FloatingActions />
-    </>
+      <FloatingActions afterHero />
+    </ScrollFx>
   )
 }

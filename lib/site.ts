@@ -63,7 +63,7 @@ export const services: Service[] = [
     short: 'Engine, brakes, suspension, transmission and diagnostics.',
     description:
       'Precision mechanical care for the systems that keep your car performing — from engine repair and brake overhauls to computerized diagnostics and electrical troubleshooting.',
-    image: '/images/engine.png',
+    image: '/images/engine.webp',
     alt: 'Mechanic tightening an engine component with a torque wrench',
     items: [
       'Engine repair and maintenance',
@@ -85,7 +85,7 @@ export const services: Service[] = [
     short: 'Periodic maintenance and preventive care.',
     description:
       'Scheduled servicing and inspections designed to catch issues early and keep your vehicle dependable every day.',
-    image: '/images/workshop.png',
+    image: '/images/workshop.webp',
     alt: 'Sedan raised on a lift inside a clean workshop',
     items: [
       'Periodic maintenance',
@@ -102,7 +102,7 @@ export const services: Service[] = [
     short: 'Dent removal, colour matching and refinishing.',
     description:
       'Body panel restoration and automotive painting that returns your car to its original lines and finish.',
-    image: '/images/paint.png',
+    image: '/images/paint.webp',
     alt: 'Painter spraying metallic grey paint on a car door in a paint booth',
     items: [
       'Dent removal',
@@ -120,7 +120,7 @@ export const services: Service[] = [
     short: 'Bodywork inspection and vehicle restoration.',
     description:
       'Careful inspection and repair of damaged panels, followed by restoration and exterior refinishing.',
-    image: '/images/suspension.png',
+    image: '/images/suspension.webp',
     alt: 'Close view of a car suspension being worked on',
     items: [
       'Damaged body panel repair',
@@ -136,7 +136,7 @@ export const services: Service[] = [
     short: 'Invisible, full or partial body protection.',
     description:
       'Transparent film that shields your paintwork from scratches, stone chips and everyday road wear.',
-    image: '/images/ppf.png',
+    image: '/images/ppf.webp',
     alt: 'Technician applying clear protection film to a black car hood',
     items: [
       'Full-body paint protection film',
@@ -152,7 +152,7 @@ export const services: Service[] = [
     short: 'Depth, gloss and lasting surface protection.',
     description:
       'Protective coatings that enhance gloss, repel water and make your paint easier to maintain.',
-    image: '/images/ceramic.png',
+    image: '/images/ceramic.webp',
     alt: 'Water beads on glossy metallic grey paint',
     items: [
       'Ceramic coating',
@@ -168,7 +168,7 @@ export const services: Service[] = [
     short: 'Interior and exterior, finished by hand.',
     description:
       'Deep cleaning, paint polishing and meticulous finishing for interiors and exteriors alike.',
-    image: '/images/detailing.png',
+    image: '/images/detailing.webp',
     alt: 'Detailer brushing a tan leather car seat',
     items: [
       'Interior detailing',
@@ -184,7 +184,7 @@ export const services: Service[] = [
     title: 'Car Washing and Polishing',
     short: 'Foam wash, vacuuming and polishing.',
     description: 'A thorough foam wash and polish that restores a clean, glossy finish.',
-    image: '/images/wash.png',
+    image: '/images/wash.webp',
     alt: 'Black sports car covered in snow foam during a wash',
     items: ['Foam washing', 'Exterior cleaning', 'Interior vacuuming', 'Professional polishing'],
   },
@@ -194,7 +194,7 @@ export const services: Service[] = [
     title: 'Interior Accessories',
     short: 'Seat covers, floor matting and upgrades.',
     description: 'Tailored interior upgrades that add comfort and protect your cabin.',
-    image: '/images/interior.png',
+    image: '/images/interior.webp',
     alt: 'Car interior with quilted brown seat covers and floor mats',
     items: ['Seat covers', 'Full floor matting', 'Interior upgrades'],
   },
@@ -204,7 +204,7 @@ export const services: Service[] = [
     title: 'Windshield Protection',
     short: 'Protection film and glass surface care.',
     description: 'Film and surface care that helps protect your windshield and improve visibility.',
-    image: '/images/headlight.png',
+    image: '/images/headlight.webp',
     alt: 'Illuminated headlight of a black sports car',
     items: ['Windshield protection film', 'Automotive glass surface care'],
   },
@@ -214,7 +214,7 @@ export const services: Service[] = [
     title: 'Electric Vehicle Repair',
     short: 'EV maintenance and diagnostics.',
     description: 'Maintenance and diagnostics for supported electric vehicles.',
-    image: '/images/ev.png',
+    image: '/images/ev.webp',
     alt: 'Grey electric car plugged into a charger in a workshop',
     items: ['EV maintenance', 'Electric vehicle diagnostics', 'Supported electric vehicle repair services'],
   },

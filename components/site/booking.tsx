@@ -110,7 +110,7 @@ export function Booking() {
             slot once they receive it.
           </p>
           <figure data-clip className="relative hidden aspect-[4/3] overflow-hidden lg:block">
-            <Image src="/images/headlight.png" alt="" fill sizes="40vw" className="object-cover" />
+            <Image src="/images/headlight.webp" alt="" fill sizes="40vw" className="object-cover" />
           </figure>
         </div>
 

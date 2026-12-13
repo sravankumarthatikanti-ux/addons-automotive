@@ -54,26 +54,33 @@ const steps = [
 
 export function Process() {
   return (
-    <section aria-labelledby="process-title" className="relative overflow-hidden bg-espresso py-24 text-ivory md:py-36">
-      <div className="absolute inset-0 opacity-25" aria-hidden="true">
-        <Image data-parallax="8" src="/images/headlight.png" alt="" fill sizes="100vw" className="object-cover" />
+    <section id="process" data-dark aria-labelledby="process-title" className="relative isolate bg-[#191613] py-24 text-ivory md:py-36">
+      <div className="absolute inset-0 -z-10 overflow-hidden opacity-30" aria-hidden="true">
+        <Image data-parallax src="/images/headlight.webp" alt="" fill sizes="100vw" className="object-cover" />
       </div>
-      <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
-        <SectionLabel className="text-bronze">How we work</SectionLabel>
-        <MaskHeading
-          id="process-title"
-          className="display-lg mt-6"
-          lines={[{ text: 'Four steps.' }, { text: 'No shortcuts.', className: 'text-bronze' }]}
-        />
-        <ol className="mt-16 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.title} data-reveal data-delay={i * 0.1} className="flex flex-col gap-6 bg-espresso p-6 md:p-8">
-              <span className="label text-bronze">Step {String(i + 1).padStart(2, '0')}</span>
-              <h3 className="display text-5xl">{s.title}</h3>
-              <p className="text-sm leading-relaxed text-ivory/80">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+      <div className="mx-auto grid max-w-[1440px] items-start gap-14 px-5 md:px-10 lg:grid-cols-2">
+        <div className="lg:sticky lg:top-[22svh]">
+          <SectionLabel className="text-bronze">How we work</SectionLabel>
+          <MaskHeading id="process-title" className="display-md mt-6"
+            lines={[{ text: 'Four steps.' }, { text: 'No shortcuts.', className: 'text-[#dfbf90]' }]} />
+        </div>
+        <div className="relative ml-2">
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 w-px bg-ivory/25">
+            <div data-process-line className="size-full origin-top bg-[#dfbf90]" />
+          </div>
+          <ol>
+            {steps.map((s, i) => (
+              <li key={s.title} data-step className="relative min-h-[32svh] pb-14 pl-8 md:pl-14">
+                <span aria-hidden="true" className="step-dot absolute top-1 left-0 size-3 -translate-x-1/2 rounded-full border border-bronze bg-espresso" />
+                <div>
+                  <span className="label text-[#dfbf90]">Step {String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="display mt-4 text-5xl md:text-6xl">{s.title}</h3>
+                  <p className="mt-4 max-w-sm leading-relaxed text-ivory/95">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

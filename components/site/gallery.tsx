@@ -1,31 +1,54 @@
 'use client'
 
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { useGSAP } from '@gsap/react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { motionQuery, timing } from './motion'
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { MaskHeading, SectionLabel } from './primitives'
 
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
 const categories = ['All', 'Mechanical', 'Denting & Painting', 'PPF', 'Ceramic', 'Detailing'] as const
 type Category = (typeof categories)[number]
 
 const items: { src: string; alt: string; category: Exclude<Category, 'All'>; tall?: boolean }[] = [
-  { src: '/images/engine.png', alt: 'Engine bay being serviced with a torque wrench', category: 'Mechanical' },
-  { src: '/images/paint.png', alt: 'Car door being painted in a booth', category: 'Denting & Painting', tall: true },
-  { src: '/images/ppf.png', alt: 'Protection film applied to a black hood', category: 'PPF' },
-  { src: '/images/brakes.png', alt: 'Brake disc and caliper', category: 'Mechanical', tall: true },
-  { src: '/images/ceramic.png', alt: 'Water beading on coated paint', category: 'Ceramic', tall: true },
-  { src: '/images/detailing.png', alt: 'Leather seat being detailed', category: 'Detailing' },
-  { src: '/images/wash.png', alt: 'Snow foam wash on a sports car', category: 'Detailing' },
-  { src: '/images/headlight.png', alt: 'Headlight of a freshly finished car', category: 'Ceramic' },
-  { src: '/images/suspension.png', alt: 'Suspension work in progress', category: 'Mechanical' },
+  { src: '/images/engine.webp', alt: 'Engine bay being serviced with a torque wrench', category: 'Mechanical' },
+  { src: '/images/paint.webp', alt: 'Car door being painted in a booth', category: 'Denting & Painting', tall: true },
+  { src: '/images/ppf.webp', alt: 'Protection film applied to a black hood', category: 'PPF' },
+  { src: '/images/brakes.webp', alt: 'Brake disc and caliper', category: 'Mechanical', tall: true },
+  { src: '/images/ceramic.webp', alt: 'Water beading on coated paint', category: 'Ceramic', tall: true },
+  { src: '/images/detailing.webp', alt: 'Leather seat being detailed', category: 'Detailing' },
+  { src: '/images/wash.webp', alt: 'Snow foam wash on a sports car', category: 'Detailing' },
+  { src: '/images/headlight.webp', alt: 'Headlight of a freshly finished car', category: 'Ceramic' },
+  { src: '/images/suspension.webp', alt: 'Suspension work in progress', category: 'Mechanical' },
 ]
 
 export function Gallery() {
   const [filter, setFilter] = useState<Category>('All')
   const [index, setIndex] = useState<number | null>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const grid = useRef<HTMLUListElement>(null)
   const visible = filter === 'All' ? items : items.filter((i) => i.category === filter)
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add(motionQuery, () => {
+      const cards = Array.from(grid.current!.children)
+      cards.forEach((el, i) => {
+        gsap.fromTo(el, { clipPath: 'inset(0% 0% 18% 0%)', y: 16, opacity: .3 }, {
+          clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1, ease: timing.ease,
+          duration: .68, delay: (i % 3) * timing.stagger, immediateRender: false,
+          clearProps: 'clipPath,transform,opacity',
+          scrollTrigger: { trigger: el, start: 'top 96%', once: true },
+        })
+      })
+    })
+    return () => mm.revert()
+  }, { scope: grid, dependencies: [filter], revertOnUpdate: true })
 
   useEffect(() => {
     if (index === null) return
@@ -78,7 +101,10 @@ export function Gallery() {
           Studio concept imagery for design preview · genuine workshop photography to follow
         </p>
 
-        <ul className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
+        <p aria-live="polite" aria-atomic="true" className="sr-only">
+          {visible.length} {visible.length === 1 ? 'image' : 'images'} in {filter}
+        </p>
+        <ul ref={grid} className="mt-10 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {visible.map((item, i) => (
             <li key={item.src + item.category} className="mb-4 break-inside-avoid">
               <button
@@ -95,9 +121,17 @@ export function Gallery() {
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover transition-transform duration-1000 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105"
                 />
-                <span className="label absolute bottom-3 left-3 bg-ivory px-2 py-1 text-ink">{item.category}</span>
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-black/85 to-transparent px-5 pt-16 pb-5 text-left text-ivory">
+                  <span>
+                    <span className="label">{item.category}</span>
+                    <span className="grid grid-rows-[1fr] text-sm transition-[grid-template-rows] duration-300 pointer-fine:grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
+                      <span className="overflow-hidden">{item.alt}</span>
+                    </span>
+                  </span>
+                  <Maximize2 className="size-5 shrink-0" aria-hidden="true" />
+                </span>
               </button>
             </li>
           ))}
@@ -116,9 +150,9 @@ export function Gallery() {
         {current && (
           <div className="relative flex size-full flex-col gap-3">
             <div className="relative flex-1">
-              <Image src={current.src} alt={current.alt} fill sizes="94vw" className="object-contain" />
+              <Image key={current.src} src={current.src} alt={current.alt} fill sizes="94vw" className="object-contain" />
             </div>
-            <div className="flex items-center justify-between gap-4 text-ivory">
+            <div className="flex flex-col items-center justify-between gap-4 text-ivory sm:flex-row">
               <p className="text-sm">
                 {current.alt} <span className="label ml-2 text-bronze">{current.category}</span>
               </p>

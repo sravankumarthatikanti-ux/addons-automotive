@@ -1,171 +1,123 @@
 'use client'
 
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Pause, Play } from 'lucide-react'
-import Image from 'next/image'
-import { useRef, useState } from 'react'
-import { business, whatsappLink } from '@/lib/site'
+import { ArrowDown, MessageCircle, Pause, Play } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { whatsappLink } from '@/lib/site'
 import { Cta } from './cta'
+import { compactDevice, motionQuery } from './motion'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
+function HeroFilm() {
+  const video = useRef<HTMLVideoElement>(null)
+  const [source, setSource] = useState('')
+  const [ready, setReady] = useState(false)
+  const [paused, setPaused] = useState(false)
 
-/**
- * Optional cinematic loop: drop `hero.webm` and/or `hero.mp4` into /public/videos.
- * Until then the generated still (/public/images/hero.png) is used as the poster.
- */
-const VIDEO_SOURCES = [
-  { src: '/videos/hero.webm', type: 'video/webm' },
-  { src: '/videos/hero.mp4', type: 'video/mp4' },
-]
-
-export function Hero() {
-  const root = useRef<HTMLElement>(null)
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [videoReady, setVideoReady] = useState(false)
-  const [playing, setPlaying] = useState(true)
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } })
-        tl.from('[data-hero-media]', { scale: 1.18, duration: 2.2, ease: 'power2.out' })
-          .from('[data-hero-label]', { autoAlpha: 0, y: 16, duration: 0.8 }, 0.3)
-          .from('[data-hero-line] > span', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.4)
-          .from('[data-hero-fade]', { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.1 }, 1)
-
-        const play = () => tl.play()
-        const w = window as unknown as { __aaIntroDone?: boolean }
-        if (w.__aaIntroDone) play()
-        else window.addEventListener('aa:intro-done', play, { once: true })
-
-        gsap.to('[data-hero-media]', {
-          yPercent: 14,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        })
-        gsap.to('[data-hero-copy]', {
-          yPercent: -18,
-          autoAlpha: 0.2,
-          ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
-        })
-        return () => window.removeEventListener('aa:intro-done', play)
-      })
-    },
-    { scope: root },
-  )
-
-  function toggleVideo() {
-    const v = videoRef.current
-    if (!v) return
-    if (v.paused) {
-      void v.play()
-      setPlaying(true)
-    } else {
-      v.pause()
-      setPlaying(false)
+  useEffect(() => {
+    const motion = matchMedia(motionQuery)
+    const portrait = matchMedia('(max-aspect-ratio: 6/5)')
+    const choose = () => {
+      setReady(false)
+      setSource(motion.matches && !compactDevice()
+        ? portrait.matches ? '/videos/hero-mobile.mp4' : '/videos/hero-desktop.mp4'
+        : '')
     }
-  }
+    const timer = window.setTimeout(choose, 650)
+    motion.addEventListener('change', choose)
+    portrait.addEventListener('change', choose)
+    return () => {
+      clearTimeout(timer)
+      motion.removeEventListener('change', choose)
+      portrait.removeEventListener('change', choose)
+    }
+  }, [])
+
+  useEffect(() => {
+    const film = video.current
+    if (!film) return
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !paused) void film.play().catch(() => {})
+      else film.pause()
+    })
+    io.observe(film)
+    return () => io.disconnect()
+  }, [source, paused])
 
   return (
-    <section
-      id="home"
-      ref={root}
-      aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] items-end overflow-hidden bg-espresso text-ivory"
-    >
+    <>
       <div data-hero-media className="absolute inset-0">
-        <Image
-          src="/images/hero.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[70%_center]"
-        />
-        <video
-          ref={videoRef}
-          className={`absolute inset-0 size-full object-cover object-[70%_center] transition-opacity duration-1000 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          onCanPlay={() => setVideoReady(true)}
-        >
-          {VIDEO_SOURCES.map((s) => (
-            <source key={s.src} src={s.src} type={s.type} />
-          ))}
-        </video>
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(53_40_32/0.88)_0%,rgb(53_40_32/0.55)_45%,rgb(53_40_32/0)_75%)] max-md:bg-[linear-gradient(0deg,rgb(53_40_32/0.92)_15%,rgb(53_40_32/0.35)_70%)]"
-      />
-
-      <div
-        data-hero-copy
-        className="relative mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 pt-32 pb-16 md:px-10 md:pb-24"
-      >
-        <p data-hero-label className="label flex items-center gap-3 text-bronze">
-          <span className="h-px w-10 bg-bronze" aria-hidden="true" />
-          Kukatpally · Hyderabad
-        </p>
-
-        <h1 id="hero-title" className="display display-xl max-w-[12ch]">
-          <span data-hero-line className="mask-line">
-            <span>Beyond</span>
-          </span>
-          <span data-hero-line className="mask-line">
-            <span className="text-bronze">Ordinary.</span>
-          </span>
-          <span data-hero-line className="mask-line">
-            <span>Built For More.</span>
-          </span>
-        </h1>
-
-        <p data-hero-fade className="max-w-md text-base leading-relaxed text-pretty text-ivory/85 md:text-lg">
-          Precision mechanical works, expert restoration, and premium automotive protection.
-        </p>
-
-        <div data-hero-fade className="flex flex-col gap-3 sm:flex-row">
-          <Cta href="#booking" variant="bronze">
-            Book Your Service
-          </Cta>
-          <Cta href={whatsappLink('Hello ADD-ONS AUTOMOTIVE, I would like to enquire about a service.')} variant="light" external>
-            WhatsApp Us
-          </Cta>
+        <div data-camera className="absolute inset-0">
+          <picture>
+            <source media="(max-aspect-ratio: 6/5)" srcSet="/images/hero-mobile.webp" />
+            {/* The two art-directed posters have different compositions. Fetch only the matching one. */}
+            <img className="hero-frame" src="/images/hero.webp" alt="" fetchPriority="high" width="1344" height="756" />
+          </picture>
+          {source && (
+            <video
+              key={source}
+              ref={video}
+              src={source}
+              className={`hero-frame transition-opacity duration-500 ${ready ? 'opacity-100' : 'opacity-0'}`}
+              muted loop playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1}
+              onPlaying={() => setReady(true)}
+              onError={() => setReady(false)}
+            />
+          )}
         </div>
+        <div className="hero-shade absolute inset-0" />
+        <div data-light aria-hidden="true" className="pointer-events-none absolute inset-0" />
+      </div>
+      {source && ready && (
+        <button
+          type="button"
+          onClick={() => setPaused(!paused)}
+          className="film-toggle absolute z-10 grid size-11 place-items-center rounded-full border border-ivory/50 bg-ink/30 transition-colors hover:bg-ivory hover:text-ink"
+          aria-label={paused ? 'Play background video' : 'Pause background video'}
+        >
+          {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+        </button>
+      )}
+    </>
+  )
+}
 
-        <div data-hero-fade className="flex flex-wrap items-end justify-between gap-6 border-t border-ivory/20 pt-6">
-          <p className="label text-ivory/70">
-            Mechanical <span className="text-bronze">/</span> Restoration{' '}
-            <span className="text-bronze">/</span> Protection <span className="text-bronze">/</span> Detailing
-          </p>
-          <div className="flex items-center gap-6">
-            {videoReady && (
-              <button
-                type="button"
-                onClick={toggleVideo}
-                className="flex size-11 items-center justify-center border border-ivory/40 transition-colors hover:bg-ivory hover:text-ink"
-                aria-label={playing ? 'Pause background video' : 'Play background video'}
-              >
-                {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
-              </button>
-            )}
-            <a href="#statement" className="flex items-center gap-3 label text-ivory/70">
-              Scroll
-              <span className="relative block h-10 w-px overflow-hidden bg-ivory/20" aria-hidden="true">
-                <span className="absolute inset-0 animate-[scroll-cue_2s_ease-in-out_infinite] bg-ivory" />
-              </span>
-            </a>
+export function Hero() {
+  return (
+    <section id="home" aria-labelledby="hero-title" className="relative isolate flex min-h-svh overflow-hidden bg-[#191613] text-ivory">
+      <HeroFilm />
+      <div className="hero-inner relative mx-auto flex w-full max-w-[1680px] flex-col">
+        <div data-hero-copy className="hero-copy flex flex-1 flex-col">
+          <div className="hero-type">
+            <p data-hero-label className="flex items-center gap-3 font-mono text-[.68rem] tracking-[.19em] uppercase text-[#ebd3ab] sm:text-xs">
+              <span className="h-px w-9 bg-bronze" aria-hidden="true" />
+              Kukatpally · Hyderabad
+            </p>
+            <h1 id="hero-title" className="display hero-title" aria-label="Beyond ordinary. Built for more.">
+              <span className="mask-line"><span>Beyond</span></span>
+              <span className="mask-line"><span className="text-[#dfbf90]">Ordinary.</span></span>
+              <span className="mask-line"><span>Built For More.</span></span>
+            </h1>
+            <p data-hero-detail className="hero-summary max-w-[37ch] text-pretty text-ivory/95">
+              Precision mechanical works, expert restoration, and premium automotive protection.
+            </p>
+          </div>
+          <div className="hero-actions flex flex-wrap gap-3">
+            <Cta href="#booking" variant="bronze">Book Service</Cta>
+            <Cta
+              href={whatsappLink('Hello ADD-ONS AUTOMOTIVE, I would like to enquire about a service.')}
+              variant="light" arrow={false} external className="bg-ink/25"
+            >
+              <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
+            </Cta>
           </div>
         </div>
-        <span className="sr-only">Call us at {business.phoneDisplay}</span>
+        <div data-hero-detail className="hero-index flex items-center justify-between border-t border-ivory/30 font-mono text-[.675rem] tracking-[.18em] uppercase">
+          <p className="flex items-center gap-[1.15vw]">
+            Mechanical <i /> Restoration <i /> Protection <i /> Detailing
+          </p>
+          <a href="#statement" className="flex min-h-11 items-center gap-3">
+            Scroll <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   )
